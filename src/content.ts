@@ -22,7 +22,7 @@ export const content = {
     close: 'Закрыть'
   },
   hero: {
-    eyebrow: 'Digital-маркетинг × AI · с\u00a02017\u00a0года',
+    eyebrow: 'Digital-маркетинг × AI\u00a0· с\u00a02017\u00a0года',
     title: ['Агентство', 'лидогенерации'],
     lead: 'Объединяем маркетинговую экспертизу, digital-инструменты и возможности AI, создавая комплексные решения для привлечения клиентов.',
     // the second half of the lead, set apart as the range of work so the paragraph is not one wall of text
@@ -33,7 +33,7 @@ export const content = {
       src: 'brand/alexander.webp',
       alt: 'Александр Гирин, основатель Alex Media',
       name: 'Александр Гирин',
-      role: 'основатель Alex Media',
+      role: 'основатель Alex\u00a0Media',
       line: 'В маркетинге — с\u00a02017\u00a0года',
       quote: 'Лично участвую в разработке стратегии, погружаюсь в задачи бизнеса и контролирую реализацию проектов'
     }

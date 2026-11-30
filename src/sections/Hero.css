@@ -251,6 +251,13 @@
   }
 }
 
+/* the eyebrow keeps to one line down to a 360 px phone (it wrapped and left the dot hanging) */
+@media (max-width: 380px) {
+  .hero__eyebrow {
+    letter-spacing: 0.04em;
+  }
+}
+
 /* Phone: the button has to be on the first screen, so the portrait is a band */
 @media (max-width: 560px) {
   .hero {

@@ -781,6 +781,10 @@
     margin-top: -26vw;
     padding: 0 var(--gutter) 64px;
   }
+  /* the kicker said the role a second time, right over the name and its red line — the name keeps it */
+  .kw-intro .kw-kicker {
+    display: none;
+  }
   .kw-sig-box {
     width: 100%;
     margin: 10px 0 0 -2vw;

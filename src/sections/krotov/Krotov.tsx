@@ -195,7 +195,8 @@ const CraftRow = ({ craft, index, on }: { craft: Craft; index: number; on: boole
         {craft.en}
       </Rise>
       <span className="kw-craft__side">
-        <span className="kw-craft__ru">{craft.ru}</span>
+        {/* CRM is CRM in both languages: no second line repeating the head */}
+        {craft.ru !== craft.en && <span className="kw-craft__ru">{craft.ru}</span>}
         <span className="kw-craft__line">{craft.line}</span>
       </span>
       <motion.span className="kw-craft__band" style={{ y }} aria-hidden="true">

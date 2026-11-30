@@ -45,7 +45,7 @@ export const Prices = () => {
                   <h3 className="price__name">{item.name}</h3>
                   {item.popular ? <span className="tag tag--lit">{popular}</span> : null}
                 </header>
-                <p className="price__value">
+                <p className={`price__value${item.per ? '' : ' price__value--word'}`}>
                   {item.per ? (
                     <>
                       <span className="price__from">{from}</span> {item.price}{' '}

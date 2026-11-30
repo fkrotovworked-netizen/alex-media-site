@@ -167,6 +167,8 @@
 
   .audit__plan-name {
     letter-spacing: 0.04em;
+    /* «Комплексный аудит» goes onto two lines here; at line-height 1 they touched */
+    line-height: 1.3;
   }
 
   .audit__name {

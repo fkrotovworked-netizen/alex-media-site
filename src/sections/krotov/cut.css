@@ -110,4 +110,8 @@
   .kw.cut {
     height: 200svh;
   }
+  /* sized by the width alone: the rem floor pushed KROTOV WORK past the edges of a 360 px phone */
+  .cut-kw-word {
+    font-size: 9vw;
+  }
 }

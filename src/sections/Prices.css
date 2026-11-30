@@ -24,22 +24,26 @@
   scroll-margin-top: calc(var(--nav-h) + 40px);
 }
 
-.price:nth-child(3n + 2):not(.price--popular),
-.price:nth-child(3n + 3) {
-  background: var(--facet-v);
-}
+/* scores of the three-column sheet; only there — on narrower sheets their vertical score
+   (more specific than the two- and one-column rules) stood on the left of a cell with nothing beside it */
+@media (min-width: 1081px) {
+  .price:nth-child(3n + 2):not(.price--popular),
+  .price:nth-child(3n + 3) {
+    background: var(--facet-v);
+  }
 
-.price:nth-child(n + 4) {
-  background: var(--facet-h);
-}
+  .price:nth-child(n + 4) {
+    background: var(--facet-h);
+  }
 
-.price:nth-child(n + 5) {
-  background: var(--facet-v), var(--facet-h);
-}
+  .price:nth-child(n + 5) {
+    background: var(--facet-v), var(--facet-h);
+  }
 
-/* the cell to the right of the acrylic has no score to its left */
-.price--popular + .price {
-  background: none;
+  /* the cell to the right of the acrylic has no score to its left */
+  .price--popular + .price {
+    background: none;
+  }
 }
 
 .price__head {
@@ -74,6 +78,15 @@
 .price__word {
   font-size: 0.62em;
   letter-spacing: -0.03em;
+}
+
+/* a word instead of a figure: the line takes the word's own height, not the empty height of a figure */
+.price__value--word {
+  font-size: calc(clamp(1.75rem, 2.6vw, 2.5rem) * 0.62);
+  line-height: 1.2;
+}
+.price__value--word .price__word {
+  font-size: 1em;
 }
 
 .price--popular .price__value {
