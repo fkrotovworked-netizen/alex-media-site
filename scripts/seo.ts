@@ -7,6 +7,7 @@
 // The GitHub Pages copy (base ≠ '/') is a mirror: noindex, canonical to the real domain, no robots/sitemap.
 import type { Plugin } from 'vite';
 import { content } from '../src/content';
+import { METRIKA_BODY, METRIKA_HEAD } from './metrika';
 
 export const SITE = 'https://alexmediaagency.ru/';
 
@@ -118,15 +119,18 @@ const STATIC_STYLE = `<style>
 
 export function seo(): Plugin {
   let base = '/';
+  let build = false;
   return {
     name: 'alex-media-seo',
     configResolved(config) {
       base = config.base;
+      build = config.command === 'build';
     },
     transformIndexHtml: {
       order: 'post',
       handler(html) {
         const mirror = base !== '/';
+        const counted = build && !mirror;
         const head = [
           `<title>${esc(TITLE)}</title>`,
           `<meta name="description" content="${esc(DESCRIPTION)}" />`,
@@ -149,11 +153,12 @@ export function seo(): Plugin {
           `<link rel="apple-touch-icon" href="${base}apple-touch-icon.png" />`,
           `<link rel="manifest" href="${base}site.webmanifest" />`,
           `<script type="application/ld+json">${jsonLd()}</script>`,
-          STATIC_STYLE
+          STATIC_STYLE,
+          ...(counted ? [METRIKA_HEAD] : [])
         ].join('\n    ');
         return html
           .replace(/<!--seo-->/, head)
-          .replace('<div id="root"></div>', `<div id="root">${staticPage()}</div>`);
+          .replace('<div id="root"></div>', `${counted ? `${METRIKA_BODY}\n    ` : ''}<div id="root">${staticPage()}</div>`);
       }
     },
     generateBundle() {

@@ -124,7 +124,7 @@ export const Final = () => {
                     </label>
                     <textarea
                       id={`${id}-task`}
-                      className="form-row__area"
+                      className="form-row__area ym-disable-keys"
                       name="task"
                       rows={2}
                       placeholder={f.taskText}
@@ -139,7 +139,7 @@ export const Final = () => {
                     <input
                       ref={inputRef}
                       id={id}
-                      className="field__input"
+                      className="field__input ym-disable-keys"
                       name="contact"
                       type="text"
                       autoComplete="tel"
@@ -198,7 +198,7 @@ export const Final = () => {
                 </label>
                 <input
                   id={`${id}-niche`}
-                  className="lead__input"
+                  className="lead__input ym-disable-keys"
                   type="text"
                   placeholder={f.step2.nichePlaceholder}
                   value={niche}

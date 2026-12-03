@@ -153,7 +153,7 @@ const Panel = ({ initial, onClose }: { initial: number; onClose: () => void }) =
                 </label>
                 <textarea
                   id={`${id}-task`}
-                  className="form-row__area"
+                  className="form-row__area ym-disable-keys"
                   name="task"
                   rows={2}
                   placeholder={d.taskText}
@@ -168,7 +168,7 @@ const Panel = ({ initial, onClose }: { initial: number; onClose: () => void }) =
                 <input
                   ref={inputRef}
                   id={`${id}-contact`}
-                  className="field__input"
+                  className="field__input ym-disable-keys"
                   name="contact"
                   type="text"
                   autoComplete="tel"
